@@ -143,3 +143,29 @@ Notes:
 * A call to `asCompletableFuture` converts `StyxObservable<FullHttpResponse>` to a Java 8 `CompletableFuture<FullHttpResponse>`.
 * A call to `await` blocks and waits for the result from `CompletableFuture<FullHttpResponse>`. 
 It conveniently converts the checked exceptions from CompletableFuture.get() into RuntimeExceptions, so the doRequest method signature is not polluted.
+
+## Http Message Constructors
+
+```
+private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET).uri("www.google.com").build();
+```
+
+Now becomes:
+
+```
+private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET, "www.google.com").build();
+```
+
+
+## Admin Interface Handlers
+
+1. The `HttpHandler.handle` now has a second `HttpInterceptor.Context` argument. This needs to be added to every implementation of `handle` method. However, in most cases the parameter can be safely ignored.
+
+2. Admin interface handlers now return a `StyxObservable` instead of `rx.Observable`. 
+
+
+## AOB:
+
+The response.request() attribute is now gone. You need to capture the request by some other means. Also we *might* expose this via HTTP context.
+
+
