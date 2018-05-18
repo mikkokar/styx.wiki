@@ -15,4 +15,19 @@ To meet these demands we are introducing a new API. It decouples Styx implementa
 
 # Migrating Plugins
 
-TBD soon.
+## Replace Netty Definitions
+
+Replace Netty HTTP response status codes with Styx equivalents:
+
+* from: `import static io.netty.handler.codec.http.HttpResponseStatus`
+* to: `import static com.hotels.styx.api.messages.HttpResponseStatus`
+
+Replace Netty HTTP method names with Styx equivalents:
+
+* from: `import io.netty.handler.codec.http.HttpMethod`
+* to: `import com.hotels.styx.api.messages.HttpMethod`
+
+and
+
+* from: `import static io.netty.handler.codec.http.HttpMethod`
+* to: `import static com.hotels.styx.api.messages.HttpMethod`
