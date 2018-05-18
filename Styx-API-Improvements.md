@@ -31,3 +31,20 @@ and
 
 * from: `import static io.netty.handler.codec.http.HttpMethod`
 * to: `import static com.hotels.styx.api.messages.HttpMethod`
+
+## HTTP Message Builders
+
+Static methods for building HTTP messages used to be part of the Builder class. To reduce line noise we have moved the builders up to the message class itself like so:
+
+* from: `import static com.hotels.styx.api.HttpResponse.Builder.response`
+* to: `import static com.hotels.styx.api.HttpResponse.response`
+
+The relevant builders from the HttpRequest class have also been moved:
+
+* from: ```import static com.hotels.styx.api.HttpRequest.Builder.get
+import static com.hotels.styx.api.HttpRequest.Builder.head
+import static com.hotels.styx.api.HttpRequest.Builder.post
+import static com.hotels.styx.api.HttpRequest.Builder.delete
+import static com.hotels.styx.api.HttpRequest.Builder.put
+import static com.hotels.styx.api.HttpRequest.Builder.patch```
+* to: `import static com.hotels.styx.api.HttpRequest.*`
