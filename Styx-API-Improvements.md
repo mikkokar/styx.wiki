@@ -50,3 +50,44 @@ import static com.hotels.styx.api.HttpRequest.Builder.put
 import static com.hotels.styx.api.HttpRequest.Builder.patch
 ```
 * to: `import static com.hotels.styx.api.HttpRequest.*`
+
+## Message Body Handling
+
+The new API will represent HTTP messages in two different flavours:
+
+1. Streaming HTTP messages 
+2. Full HTTP messages
+
+### Setting Message Content
+
+It is no longer possible to set a fixed content string for a streaming 
+HTTP message. The streaming message contents can only be set via `StyxObservable`.
+To set a content as a string, or as a chunk of bytes, you would use the new
+full HTTP message variant, and convert it to the streaming message. 
+
+This is for your own protection. We don't want you to accidentally use the 
+streaming messages in place of full messages.
+
+With the 0.7 AIP it is possible to:
+
+```
+ response(OK).body("Hello").build();
+```
+
+Now you must:
+
+```
+ response(OK).body(StyxObservable.of("Hello", UTF_8)).build()
+```
+
+That is, the content string must be wrapped inside of a StyxObservable and the character encoding must be explicitly specified.
+
+The same effect can be achieved with FullHttpResponse abstraction:
+
+```
+  FullHttpResponse.response(OK)
+      .body("Hello", UTF_8)
+      .build()
+      .toStreamingResponse();
+```
+
