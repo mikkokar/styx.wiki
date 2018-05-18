@@ -91,3 +91,55 @@ The same effect can be achieved with FullHttpResponse abstraction:
       .toStreamingResponse();
 ```
 
+### Aggregating Message Content
+
+Previously it was necessary to use the response.decode method which returns a HttpResponse.DecodedResponse instance. Like so:
+
+```
+private ResponseWithBody doRequest(HttpRequest request) {
+    return client.sendRequest(request)
+            .flatMap(response -> response.decode(byteBuf -> byteBuf.toString(UTF_8), 0x100000))
+            .map(ResponseWithBody::new)
+            .toBlocking()
+            .single();
+}
+  
+protected static class ResponseWithBody {
+    private final HttpResponse response;
+    private final String body;
+ 
+    private ResponseWithBody(HttpResponse.DecodedResponse<String> decodedResponse) {
+        this.response = decodedResponse.responseBuilder().body(decodedResponse.body()).build();
+        this.body = decodedResponse.body();
+    }
+ 
+    public HttpResponseStatus status() {
+        return response.status();
+    }
+ 
+    public HttpResponse response() {
+        return response;
+    }
+ 
+    public String body() {
+        return body;
+    }
+}
+```
+
+With new full HTTP messages this is lots easier:
+
+```
+private FullHttpResponse doRequest(HttpRequest request) {
+    return await(fromRxObservable(client.sendRequest(request))
+            .flatMap(response -> response.toFullHttpResponse(0x100000))
+            .asCompletableFuture());
+}
+```
+
+Notes:
+* The above example is from an unit test for a Styx plugin. Obviously you wouldn't block the thread in a Styx interceptor!
+* `client.sendRequest` still returns an RX observable. It is converted to a `StyxObservable` with `StyxObservables.fromRxObservable` method. This is necessary because `toFullHttpResponse` returns a `StyxObservable` and it needs to be bound into client's response observable.
+* A call to `asCompletableFuture` converts `StyxObservable<FullHttpResponse>` to a Java 8 `CompletableFuture<FullHttpResponse>`.
+* A call to `await` blocks and waits for the result from `CompletableFuture<FullHttpResponse>`. 
+It conveniently converts the checked exceptions from CompletableFuture.get() into RuntimeExceptions, so the doRequest method signature is not polluted.
