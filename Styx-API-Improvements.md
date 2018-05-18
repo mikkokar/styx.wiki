@@ -41,10 +41,12 @@ Static methods for building HTTP messages used to be part of the Builder class. 
 
 The relevant builders from the HttpRequest class have also been moved:
 
-* from: ```import static com.hotels.styx.api.HttpRequest.Builder.get
+* from: 
+```import static com.hotels.styx.api.HttpRequest.Builder.get
 import static com.hotels.styx.api.HttpRequest.Builder.head
 import static com.hotels.styx.api.HttpRequest.Builder.post
 import static com.hotels.styx.api.HttpRequest.Builder.delete
 import static com.hotels.styx.api.HttpRequest.Builder.put
-import static com.hotels.styx.api.HttpRequest.Builder.patch```
+import static com.hotels.styx.api.HttpRequest.Builder.patch
+```
 * to: `import static com.hotels.styx.api.HttpRequest.*`
