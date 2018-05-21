@@ -1,8 +1,12 @@
 # Background
 
-The Styx API as in 0.7 release train was developed for a small internal audience. It was also an experimental "best guess" before any of the plugins existed. Since then the audience has expanded and many plugins have been implemented by different teams. 
+The Styx API as in 0.7 release train was developed for a small internal audience. It was also an experimental "best guess" before any of the plugins existed. 
 
-To meet these demands we are introducing a new API. It decouples Styx implementation from certain aspects of the API and also makes the API overall safer and more convenient to use. In short, better for 3rd party consumption. The new API:
+Since then the audience has expanded and many new plugins have been implemented by different development teams. In the Styx core team we have received feedback and questions. We have made observations. We have identified areas of improvements in the 3rd party API. 
+
+Based on our observations we are introducing a new API. It better decouples the API from certain aspects of Styx implementation. It also makes the API safer and more convenient to use. It will be better for 3rd party consumption. 
+
+The new API:
 
 * Hides the `rx.Observale` behind a new `StyxObservable` interface. This is a significant gain because the Styx team will be able to upgrade to Rx 2 `Flowable` without invalidating the existing API. In fact, we in the Styx team will be able to evolve and optimise the implementation any way we like without breaking the API.
 
@@ -170,4 +174,3 @@ It conveniently converts the checked exceptions from CompletableFuture.get() int
 ## The Original Request
 
 The `response.request()` is removed. You need to capture the request object from the `intercept` closure. Also, we *might* provide the original request via HTTP context. But will do this only if there are some really compelling reasons to do so.
-
