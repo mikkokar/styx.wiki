@@ -12,7 +12,7 @@ The new API:
 
 * The new `StyxObservable` interface is safer than the old `rx.Observable`. This is because `rx.Observable` is very *generic* reactive stream abstraction, but Styx has a very *specific* use case of processing live network data streams. Many `rx.Observable` operations are not useful, and others are outright dangerous in this context. The new `StyxObservable` only exposes meaningful and safe operators that are useful for network data processing.
 
-* Adds new `FullHttpRequest` and `FullHttpResponse` types. Old 0.7 API only supports streaming HTTP messages where the message content follows HTTP headers as a stream of byte buffers. Although useful in the proxy interceptors, the streaming messages were a real pain to use anywhere outside the proxy interceptors. The new Full variants are really convenient way of sending, receiving, and processing finite sized HTTP messages especially in unit tests, admin handlers, and pretty much everywhere outside of proxy interceptors.
+* Adds new `FullHttpRequest` and `FullHttpResponse` types. Old 0.7 API supported streaming HTTP messages only. Although useful in the proxy interceptors, the streaming messages were a real pain to use anywhere outside the proxy interceptors. The new Full variants are really convenient way of sending, receiving, and processing finite sized HTTP messages especially in unit tests, admin handlers, and pretty much everywhere outside of proxy interceptors.
 
 * Removed leaked abstractions from Netty, Guava, etc.
 
