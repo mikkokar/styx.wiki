@@ -70,24 +70,71 @@ private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET, "www.g
 ```
 
 
-## Message Body Handling
+## Streaming vs Full HTTP messages
 
 The new API will represent HTTP messages in two different flavours:
 
 1. Streaming HTTP messages: `HttpRequest` and `HttpResponse`. 
 2. Full HTTP messages: `FullHttpRequest`, `FullHttpResponse`.
 
+The streaming and full variants are not interface compatible as per
+[Liskov substitution principle](https://en.wikipedia.org/wiki/Liskov_substitution_principle) and therefore
+they form two separate class hierarchies. However it is easy to convert between the two:
+
+From a full to streaming:
+
+```
+// in FullHttpRequest:
+HttpRequest toStreamingRequest()
+```
+
+```
+// in FullHttpResponse:
+HttpResponse toStreamingResponse()
+```
+
+From streaming message to full:
+
+```
+// in HttpRequest
+StyxObservable<FullHttpRequest> toFullRequest(int maxContentBytes)
+```
+
+```
+// in HttpResponse
+StyxObservable<FullHttpResponse> toFullResponse(int maxContentBytes)
+```
+
+
+## Message Body Handling
+
+In the spirit of streaming HTTP messages, the `HttpRequest` and `HttpResponse` 
+content can *only* be set as `ByteBuf` stream. Therefore, the following builder methods
+have been removed:
+
+`body(HttpMessage body)`
+`body(ByteBuf content)`
+`body(String content)`
+`body(byte[] content)`
+`body(ByteBuf content)`
+
+The only way to set the content via the streaming message builders (`HttpRequest.Builder` or  ` `HttpResponse.Builder`) is 
+
+`body(StyxObservable<ByteBuf> content)`
+
+This is to emphasise the streaming nature of the `HttpRequest` and `HttpResponse` messages.
+Use the `FullHttpRequest` and `FullHttpResponse` classes to construct a HTTP message with 
+full content. They have the following builder methods for the message body:
+
+`body(String content, Charset charset)`
+`body(String content, Charset charset, boolean setContentLength)`
+`body(byte[] content, boolean setContentLength)`
+
+
+
 ### Setting Message Content
 
-It is no longer possible to set a fixed content string for a streaming 
-HTTP message. The streaming message contents can only be set via `StyxObservable`.
-To set a content as a string, or as a chunk of bytes, you would use the new
-full HTTP message variant, and convert it to the streaming message. 
-
-This is for your own protection. We don't want you to accidentally use the 
-streaming messages in place of full messages.
-
-With the 0.7 AIP it is possible to:
+In 0.7 API you can:
 
 ```
  response(OK).body("Hello").build();
