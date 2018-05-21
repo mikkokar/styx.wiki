@@ -1,10 +1,10 @@
 # Background
 
-The Styx API as in 0.7 release train was developed for a small internal audience. It was also an experimental "best guess" before any of the plugins existed. 
+The Styx API as in 0.7 release train was developed for a small internal audience. It was also an experimental "best guess" before any "real" plugins existed. 
 
-Since then the audience has expanded and many new plugins have been implemented by different development teams. In the Styx core team we have received feedback and questions. We have made observations. We have identified areas of improvements in the 3rd party API. 
+Since then the audience has expanded and many new plugins have been implemented in different development teams. In the Styx core team we have received feedback and questions. We have made observations. We have identified areas of improvements in the 3rd party API. 
 
-Based on our observations we are introducing a new API. It better decouples the API from certain aspects of Styx implementation. It also makes the API safer and more convenient to use. It will be better for 3rd party consumption. 
+Based on our observations we are introducing a new API. It better decouples the API from aspects of Styx implementation. It makes the API safer and more convenient to use. It will be better for 3rd party consumption. 
 
 The new API:
 
