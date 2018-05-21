@@ -112,15 +112,15 @@ In the spirit of streaming HTTP messages, the `HttpRequest` and `HttpResponse`
 content can *only* be set as `ByteBuf` stream. Therefore, the following builder methods
 have been removed:
 
-`body(HttpMessage body)`
-`body(ByteBuf content)`
-`body(String content)`
-`body(byte[] content)`
-`body(ByteBuf content)`
+* `body(HttpMessage body)`
+* `body(ByteBuf content)`
+* `body(String content)`
+* `body(byte[] content)`
+* `body(ByteBuf content)`
 
 The only way to set the content via the streaming message builders (`HttpRequest.Builder` or  ` `HttpResponse.Builder`) is 
 
-`body(StyxObservable<ByteBuf> content)`
+* `body(StyxObservable<ByteBuf> content)`
 
 This is to emphasise the streaming nature of the `HttpRequest` and `HttpResponse` messages.
 Use the `FullHttpRequest` and `FullHttpResponse` classes to construct a HTTP message with 
