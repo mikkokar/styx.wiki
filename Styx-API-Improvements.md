@@ -34,6 +34,8 @@ and
 
 ## HTTP Message Builders
 
+### New Import Locations
+
 Static methods for building HTTP messages used to be part of the Builder class. To reduce line noise we have moved the builders up to the message class itself like so:
 
 * from: `import static com.hotels.styx.api.HttpResponse.Builder.response`
@@ -50,6 +52,19 @@ import static com.hotels.styx.api.HttpRequest.Builder.put
 import static com.hotels.styx.api.HttpRequest.Builder.patch
 ```
 * to: `import static com.hotels.styx.api.HttpRequest.*`
+
+### Http Message Constructors
+
+```
+private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET).uri("www.google.com").build();
+```
+
+Now becomes:
+
+```
+private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET, "www.google.com").build();
+```
+
 
 ## Message Body Handling
 
@@ -144,28 +159,15 @@ Notes:
 * A call to `await` blocks and waits for the result from `CompletableFuture<FullHttpResponse>`. 
 It conveniently converts the checked exceptions from CompletableFuture.get() into RuntimeExceptions, so the doRequest method signature is not polluted.
 
-## Http Message Constructors
-
-```
-private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET).uri("www.google.com").build();
-```
-
-Now becomes:
-
-```
-private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET, "www.google.com").build();
-```
-
 
 ## Admin Interface Handlers
 
-1. The `HttpHandler.handle` now has a second `HttpInterceptor.Context` argument. This needs to be added to every implementation of `handle` method. However, in most cases the parameter can be safely ignored.
+1. The `HttpHandler.handle` now has a new argument `HttpInterceptor.Context` which needs to be added to each implementation as a second parameter. However, in most cases the parameter can be safely ignored.
 
 2. Admin interface handlers now return a `StyxObservable` instead of `rx.Observable`. 
 
 
-## AOB:
+## The Original Request
 
-The response.request() attribute is now gone. You need to capture the request by some other means. Also we *might* expose this via HTTP context.
-
+The `response.request()` is removed. You need to capture the request object from the `intercept` closure. Also, we *might* provide the original request via HTTP context. But will do this only if there are some really compelling reasons to do so.
 
