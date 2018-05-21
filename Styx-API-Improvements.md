@@ -8,13 +8,13 @@ Based on our observations we are introducing a new API. It better decouples the 
 
 The new API:
 
-* Hides the `rx.Observale` behind a new `StyxObservable` interface. This is a significant gain because the Styx team will be able to upgrade to Rx 2 `Flowable` without invalidating the existing API. In fact, we in the Styx team will be able to evolve and optimise the implementation any way we like without breaking the API.
+* Hides the `rx.Observale` behind a new `StyxObservable` interface. This is a significant improvement because the we will be able to change the underlying observable (stream) library without invalidating the styx API backwards compatibility. 
 
-* The new `StyxObservable` interface will be safer than the old `rx.Observable`. This is because the RX observables have lots of operators that are not useful, or are outright dangerous, in the processing of live network traffic. The `StyxObservable` will only expose stream operators that will be meaningful and safe to use in this context. This also helps us to better separate core Styx from the 3rd party code.
+* The new `StyxObservable` interface is safer than the old `rx.Observable`. This is because `rx.Observable` is very *generic* reactive stream abstraction, but Styx has a very *specific* use case of processing live network data streams. Many `rx.Observable` operations are not useful, and others are outright dangerous in this context. The new `StyxObservable` only exposes meaningful and safe operators that are useful for network data processing.
 
-* Clear separation of streaming and complete (aka "full", or aggregated) HTTP messages. Old 0.7 API only supports streaming HTTP messages where the message content follows the HTTP headers as a stream of byte buffers. This is exactly what the Styx `Interceptor` API needs. However processing HTTP message content has proven to be clumsy in some situations. Therefore we have introduced new `FullHttpRequest` and `FullHttpMessage` classes. These will be highly useful when having to aggregate or process the HTTP content in full. The new classes will be highly convenient in unit tests.
+* Adds new `FullHttpRequest` and `FullHttpResponse` types. Old 0.7 API only supports streaming HTTP messages where the message content follows HTTP headers as a stream of byte buffers. The streaming types were really clunky to use outside the proxy interceptors. The new Full variants are really convenient way of sending, receiving, and processing finite sized HTTP messages especially in unit tests, admin handlers, and pretty much everywhere outside of proxy interceptors.
 
-* Removed some leaked abstractions from Netty, etc.
+* Removed leaked abstractions from Netty, Guava, etc.
 
 
 # Migrating Plugins
