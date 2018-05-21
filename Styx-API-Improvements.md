@@ -17,7 +17,7 @@ The new API:
 * Removed leaked abstractions from Netty, Guava, etc.
 
 
-# Migrating Plugins
+# Plugin Migration
 
 ## Replace Netty Definitions
 
