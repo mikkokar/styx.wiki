@@ -33,8 +33,8 @@ Replace Netty HTTP method names with Styx equivalents:
 
 and
 
-* from: `import static io.netty.handler.codec.http.HttpMethod`
-* to: `import static com.hotels.styx.api.messages.HttpMethod`
+* from: `import static io.netty.handler.codec.http.HttpMethod.*`
+* to: `import static com.hotels.styx.api.messages.HttpMethod.*`
 
 ## HTTP Message Builders
 
