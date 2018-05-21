@@ -74,8 +74,8 @@ private HttpRequest httpRequest = new HttpRequest.Builder(HttpMethod.GET, "www.g
 
 The new API will represent HTTP messages in two different flavours:
 
-1. Streaming HTTP messages 
-2. Full HTTP messages
+1. Streaming HTTP messages: `HttpRequest` and `HttpResponse`. 
+2. Full HTTP messages: `FullHttpRequest`, `FullHttpResponse`.
 
 ### Setting Message Content
 
